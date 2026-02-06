@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>February 14</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Georgia', 'Times New Roman', serif;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background: url('background.jpg') no-repeat center center / cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .overlay {
+      background: rgba(0, 0, 0, 0.55);
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 18px;
+      padding: 36px 32px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+      animation: fadeIn 0.9s ease;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: normal;
+      margin-bottom: 16px;
+      color: #111;
+    }
+
+    p {
+      font-size: 1.05rem;
+      color: #333;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 12px 26px;
+      border-radius: 24px;
+      border: 1px solid #222;
+      background: #fff;
+      color: #111;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      background: #111;
+      color: #fff;
+    }
+
+    .choices {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .choice {
+      padding: 12px 20px;
+      border: 1px solid #222;
+      border-radius: 24px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .choice:hover {
+      background: #111;
+      color: #fff;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(30px) scale(0.98); }
+      60% { opacity: 1; transform: translateY(-4px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes slideOut {
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0; transform: translateX(-40px); }
+    }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="card" id="card"></div>
+  </div>
+
+  <script>
+    const card = document.getElementById('card');
+
+    function step1() {
+      card.innerHTML = `
+        <h1>Will you be my Valentine?</h1>
+        <div class="buttons">
+          <button onclick="handleYes()">Yes</button>
+          <button id="noBtn" onclick="handleNo(this)">No</button>
+        </div>`;
+    }
+
+    function step2() {
+      card.innerHTML = `
+        <h1>One more thing</h1>
+        <p>Would you like to get ready and meet me at the front of your house?</p>
+        <div class="buttons">
+          <button onclick="handleYes()">Yes</button>
+          <button id="noBtn" onclick="handleNo(this)">No</button>
+        </div>`;
+    }
+
+    function step3() {
+      card.innerHTML = `
+        <h1>Dinner</h1>
+        <p>Would you like to get Colletta? Sounds familiar? I cannot forget that day either.</p>
+        <div class="buttons">
+          <button onclick="handleYes()">Yes</button>
+          <button id="noBtn" onclick="handleNo(this)">No</button>
+        </div>`;
+    }
+
+    function step4() {
+      card.innerHTML = `
+        <h1>Movie</h1>
+        <p>Which movie would you like to watch?</p>
+        <div class="choices">
+          <div class="choice" onclick="finalStep()">Solo Mio</div>
+          <div class="choice" onclick="finalStep()">The Housemaid</div>
+        </div>`;
+    }
+
+    function finalStep() {
+      card.innerHTML = `
+        <h1>See you February 14</h1>
+      `;
+    }
+
+    let currentStep = 1;
+
+    function handleYes() {
+      card.style.animation = 'slideOut 0.4s ease forwards';
+      setTimeout(() => {
+        card.style.animation = 'fadeIn 0.9s ease';
+        currentStep++;
+        if (currentStep === 2) step2();
+        else if (currentStep === 3) step3();
+        else if (currentStep === 4) step4();
+      }, 350);
+    }
+
+    function handleNo(btn) {
+      btn.style.opacity = '0';
+      btn.style.pointerEvents = 'none';
+      btn.style.transform = 'scale(0.8)';
+    }
+
+    step1();
+  </script>
+</body>
+</html>
